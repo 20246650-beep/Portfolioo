@@ -9,10 +9,17 @@ public class ProjectRepository
     {
         var list = new List<Project>();
         await using var cmd = _db.CreateCommand(
-            "select id, course_id, title, description, year, video_url from project where course_id=@c order by year desc");
+            @"select p.id, p.course_id, p.title, p.description, p.year, p.video_url,
+                 (select i.url from project_image i where i.project_id = p.id order by i.id limit 1) as cover_url
+          from project p where p.course_id = @c order by p.year desc, p.title");
         cmd.Parameters.AddWithValue("c", courseId);
         await using var r = await cmd.ExecuteReaderAsync();
-        while (await r.ReadAsync()) list.Add(Map(r));
+        while (await r.ReadAsync())
+        {
+            var p = Map(r);
+            p.CoverUrl = r.IsDBNull(6) ? null : r.GetString(6);
+            list.Add(p);
+        }
         return list;
     }
 

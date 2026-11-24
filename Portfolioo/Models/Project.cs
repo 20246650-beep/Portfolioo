@@ -17,6 +17,7 @@ public class Project
 
     [StringLength(300)]
     public string? VideoUrl { get; set; }
+    public string? CoverUrl { get; set; }   // first image, used as the card photo
 
     public List<ProjectImage> Images { get; set; } = new();
 

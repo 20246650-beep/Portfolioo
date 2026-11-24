@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <Content Include="Views\Home\NotFoundPage" />
-    <Content Include="Views\Projects\Search" />
   </ItemGroup>
 
   <ItemGroup>

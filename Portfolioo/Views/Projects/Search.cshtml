@@ -1,0 +1,28 @@
+﻿@model List<Project>
+@{
+    ViewData["Title"] = "Search";
+}
+
+<section class="page-hero">
+    <p class="eyebrow">Search</p>
+    <h1>Results for "@ViewBag.Query"</h1>
+</section>
+
+@if (Model.Count == 0)
+{
+    <div class="empty">No projects found.</div>
+}
+else
+{
+    <div class="grid">
+        @foreach (var p in Model)
+        {
+            <a class="course-card" asp-action="Details" asp-route-id="@p.Id">
+                <span class="badge-code">@p.Year</span>
+                <h3>@p.Title</h3>
+                <p>@p.Description</p>
+                <span class="card-link">Open project →</span>
+            </a>
+        }
+    </div>
+}

@@ -1,14 +1,29 @@
 ﻿@model List<Course>
-<h2>My Courses</h2>
-<div class="row">
-    @foreach (var c in Model)
-    {
-        <div class="col-md-4 mb-3">
-            <div class="card p-3">
-                <h5>@c.Code</h5>
-                <p>@c.Title</p>
-                <a asp-action="Details" asp-route-id="@c.Id">See projects</a>
-            </div>
-        </div>
-    }
-</div>
+@{
+    ViewData["Title"] = "My Courses";
+}
+
+<section class="page-hero">
+    <p class="eyebrow">My Portfolio</p>
+    <h1>Courses &amp; Projects</h1>
+    <p class="lead">The courses I have taken and the projects I built in them.</p>
+</section>
+
+@if (Model.Count == 0)
+{
+    <div class="empty">No courses yet.</div>
+}
+else
+{
+    <div class="grid">
+        @foreach (var c in Model)
+        {
+            <a class="course-card" asp-action="Details" asp-route-id="@c.Id">
+                <span class="badge-code">@c.Code</span>
+                <h3>@c.Title</h3>
+                <p>@c.Description</p>
+                <span class="card-link">View projects →</span>
+            </a>
+        }
+    </div>
+}

@@ -1,24 +1,48 @@
 ﻿@model Project
-<h2>@Model.Title</h2>
-<p>@Model.Year</p>
-<p>@Model.Description</p>
+@{
+    ViewData["Title"] = Model.Title;
+    // Turn a YouTube link into the address of an embeddable player.
+    var videoId = System.Text.RegularExpressions.Regex.Match(Model.VideoUrl ?? "", @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})").Groups[1].Value;
+}
+
+<section class="page-hero">
+    <div class="crumbs"><a asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">← Back to course</a></div>
+    <p class="eyebrow">Project · @Model.Year</p>
+    <h1>@Model.Title</h1>
+</section>
+
+<div class="detail-card">
+    <h4>About this project</h4>
+    <p>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description yet." : Model.Description)</p>
+</div>
 
 @if (Model.Images.Count > 0)
 {
-    <h4>Images</h4>
-    @foreach (var img in Model.Images)
-    {
-        <img src="@img.Url" alt="@Model.Title" style="max-width:300px; margin:4px" />
-    }
+    <h2 class="section-title">Screenshots</h2>
+    <div class="gallery">
+        @foreach (var img in Model.Images)
+        {
+            <figure><img src="@img.Url" alt="@Model.Title" onerror="this.closest('figure').style.display='none'" /></figure>
+        }
+    </div>
 }
 
-@{
-    var videoId = System.Text.RegularExpressions.Regex.Match(Model.VideoUrl ?? "", @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})").Groups[1].Value;
-}
 @if (videoId != "")
 {
-    <h4>Video</h4>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe>
+    <h2 class="section-title">Demo video</h2>
+    <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe>
+    </div>
 }
 
-<p><a asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">Back to course</a></p>
+<a class="back-link" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">← Back to course</a>
+
+<div id="lightbox" class="lightbox" onclick="this.classList.remove('open')"><img id="lightboxImg" alt="" /></div>
+<script>
+    document.querySelectorAll('.gallery img').forEach(function(img) {
+        img.addEventListener('click', function() {
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightbox').classList.add('open');
+        });
+    });
+</script>
