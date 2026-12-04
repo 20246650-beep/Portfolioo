@@ -1150,3 +1150,197 @@ img {
         animation: none;
     }
 }
+/* ---------- San Andreas x GTA 6 neon mix ---------- */
+:root {
+    --orange: #ff5fa2; /* hot pink accent */
+    --green: #12c6c0; /* teal */
+    --green-d: #6a2c91; /* purple hard shadows */
+    --panel: #1a0f33;
+    --line: #3a2766;
+    --muted: #c4b5e8;
+}
+
+body {
+    background: #12063a;
+}
+
+.city-bg {
+    background: linear-gradient(to bottom, #12063a 0%, #4a1a8a 30%, #e0408f 62%, #ff8a4c 85%, #ffd37a 100%);
+}
+
+    .city-bg::after {
+        background: linear-gradient(to bottom, rgba(10,0,30,.3), rgba(10,0,30,.6));
+    }
+
+h1, h2, h3, h4 {
+    font-family: 'Bungee', 'Bowlby One', Impact, sans-serif;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 #000, 0 0 14px rgba(255,95,162,.75);
+}
+
+.navbar {
+    border-bottom: 4px solid var(--orange);
+    box-shadow: 0 4px 24px rgba(255,95,162,.45);
+    background: rgba(8,0,24,.92) !important;
+}
+
+.navbar-brand {
+    font-family: 'Bungee', Impact, sans-serif;
+    color: #fff !important;
+    text-shadow: 0 0 8px var(--orange), 0 0 22px var(--orange), 2px 2px 0 #000;
+}
+
+.page-hero {
+    background: linear-gradient(120deg, rgba(106,44,145,.92), rgba(8,0,24,.92));
+    border-left: 10px solid var(--orange);
+    box-shadow: 8px 8px 0 #000, 0 0 30px rgba(255,95,162,.3);
+}
+
+    .page-hero::after {
+        color: #19e3d1;
+    }
+
+.eyebrow, .card-link {
+    color: #19e3d1;
+    text-shadow: 0 0 8px rgba(25,227,209,.6);
+}
+
+.course-card, .project-card {
+    box-shadow: 7px 7px 0 var(--green-d), 0 0 18px rgba(255,95,162,.18);
+}
+
+    .course-card:hover, .project-card:hover {
+        box-shadow: 10px 10px 0 var(--orange), 0 0 26px rgba(255,95,162,.5);
+    }
+
+.course-card {
+    border-top-color: var(--orange);
+}
+
+.badge-code {
+    background: linear-gradient(90deg, #ff5fa2, #ff9f43);
+    color: #1a0033;
+}
+
+.pill {
+    background: var(--green);
+    color: #05211f;
+}
+
+.section-title {
+    border-bottom-color: var(--orange);
+}
+
+.detail-card {
+    border-left-color: var(--orange);
+}
+
+.video-wrap {
+    box-shadow: 8px 8px 0 var(--orange), 0 0 30px rgba(255,95,162,.4);
+}
+
+.gallery figure {
+    box-shadow: 6px 6px 0 var(--green-d);
+}
+
+button {
+    background: linear-gradient(90deg, #ff5fa2, #b44cff);
+    box-shadow: 3px 3px 0 #000, 0 0 12px rgba(255,95,162,.45);
+}
+
+    button:hover {
+        filter: brightness(1.15);
+        background: linear-gradient(90deg, #ff5fa2, #b44cff);
+    }
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,95,162,.3);
+}
+
+input, select, textarea {
+    background: #0e0626;
+    border-color: #3a2766;
+}
+
+.mode-viewer {
+    background: #12c6c0;
+    color: #05211f !important;
+}
+
+.mode-editor {
+    background: #ff3d7f;
+}
+
+.mission-passed span {
+    color: #ff9fcf;
+    text-shadow: 0 0 20px #ff5fa2, 4px 4px 0 #000;
+}
+
+.hud-stars {
+    animation: wanted 1s steps(1) infinite;
+}
+
+/* palms sway */
+@keyframes sway {
+    from {
+        transform: rotate(-1.5deg);
+    }
+
+    to {
+        transform: rotate(1.5deg);
+    }
+}
+
+.palm {
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+    .palm.p2 {
+        animation-duration: 5s;
+        animation-delay: -2s;
+    }
+
+/* neon road lines and car colors */
+.road::after {
+    background: repeating-linear-gradient(90deg, #ff5fa2 0 40px, transparent 40px 80px);
+}
+
+.c-red {
+    color: #ff3d7f;
+}
+
+.c-green {
+    color: #12c6c0;
+}
+
+.c-orange {
+    color: #ff9f43;
+}
+
+.c-blue {
+    color: #b44cff;
+}
+
+/* gangs become pink and teal crews */
+.shooter.purple {
+    color: #b44cff;
+}
+
+.shooter.green {
+    color: #12c6c0;
+}
+
+.tr-right {
+    background: linear-gradient(90deg, transparent, #ff5fa2);
+}
+
+.tr-left {
+    background: linear-gradient(270deg, transparent, #19e3d1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .palm {
+        animation: none;
+    }
+}
