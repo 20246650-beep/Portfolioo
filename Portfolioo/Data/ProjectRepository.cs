@@ -10,8 +10,8 @@ public class ProjectRepository
         var list = new List<Project>();
         await using var cmd = _db.CreateCommand(
             @"select p.id, p.course_id, p.title, p.description, p.year, p.video_url,
-                 (select i.url from project_image i where i.project_id = p.id order by i.id limit 1) as cover_url
-          from project p where p.course_id = @c order by p.year desc, p.title");
+                     (select i.url from portfolio.project_image i where i.project_id = p.id order by i.id limit 1) as cover_url
+              from portfolio.project p where p.course_id = @c order by p.year desc, p.title");
         cmd.Parameters.AddWithValue("c", courseId);
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync())
@@ -23,18 +23,30 @@ public class ProjectRepository
         return list;
     }
 
+    public async Task<List<Project>> SearchAsync(string term)
+    {
+        var list = new List<Project>();
+        await using var cmd = _db.CreateCommand(
+            @"select id, course_id, title, description, year, video_url from portfolio.project
+              where title ilike @t or description ilike @t order by year desc");
+        cmd.Parameters.AddWithValue("t", "%" + term + "%");
+        await using var r = await cmd.ExecuteReaderAsync();
+        while (await r.ReadAsync()) list.Add(Map(r));
+        return list;
+    }
+
     public async Task<Project?> GetAsync(int id)
     {
         Project? p;
         await using (var cmd = _db.CreateCommand(
-            "select id, course_id, title, description, year, video_url from project where id=@id"))
+            "select id, course_id, title, description, year, video_url from portfolio.project where id=@id"))
         {
             cmd.Parameters.AddWithValue("id", id);
             await using var r = await cmd.ExecuteReaderAsync();
             if (!await r.ReadAsync()) return null;
             p = Map(r);
         }
-        await using var ic = _db.CreateCommand("select id, project_id, url from project_image where project_id=@id order by id");
+        await using var ic = _db.CreateCommand("select id, project_id, url from portfolio.project_image where project_id=@id order by id");
         ic.Parameters.AddWithValue("id", id);
         await using var ir = await ic.ExecuteReaderAsync();
         while (await ir.ReadAsync())
@@ -52,7 +64,7 @@ public class ProjectRepository
         {
             int id;
             await using (var cmd = new NpgsqlCommand(
-                @"insert into project(course_id,title,description,year,video_url)
+                @"insert into portfolio.project(course_id,title,description,year,video_url)
                   values(@c,@t,@d,@y,@v) returning id", conn, tx))
             {
                 cmd.Parameters.AddWithValue("c", p.CourseId);
@@ -64,7 +76,7 @@ public class ProjectRepository
             }
             foreach (var url in urls)
             {
-                await using var ic = new NpgsqlCommand("insert into project_image(project_id,url) values(@p,@u)", conn, tx);
+                await using var ic = new NpgsqlCommand("insert into portfolio.project_image(project_id,url) values(@p,@u)", conn, tx);
                 ic.Parameters.AddWithValue("p", id);
                 ic.Parameters.AddWithValue("u", url);
                 await ic.ExecuteNonQueryAsync();   // duplicate URL -> 23505 -> rollback
@@ -83,7 +95,7 @@ public class ProjectRepository
         try
         {
             await using (var cmd = new NpgsqlCommand(
-                @"update project set course_id=@c, title=@t, description=@d, year=@y, video_url=@v where id=@id", conn, tx))
+                @"update portfolio.project set course_id=@c, title=@t, description=@d, year=@y, video_url=@v where id=@id", conn, tx))
             {
                 cmd.Parameters.AddWithValue("id", p.Id);
                 cmd.Parameters.AddWithValue("c", p.CourseId);
@@ -93,14 +105,14 @@ public class ProjectRepository
                 cmd.Parameters.AddWithValue("v", (object?)p.VideoUrl ?? DBNull.Value);
                 await cmd.ExecuteNonQueryAsync();
             }
-            await using (var del = new NpgsqlCommand("delete from project_image where project_id=@id", conn, tx))
+            await using (var del = new NpgsqlCommand("delete from portfolio.project_image where project_id=@id", conn, tx))
             {
                 del.Parameters.AddWithValue("id", p.Id);
                 await del.ExecuteNonQueryAsync();
             }
             foreach (var url in urls)
             {
-                await using var ic = new NpgsqlCommand("insert into project_image(project_id,url) values(@p,@u)", conn, tx);
+                await using var ic = new NpgsqlCommand("insert into portfolio.project_image(project_id,url) values(@p,@u)", conn, tx);
                 ic.Parameters.AddWithValue("p", p.Id);
                 ic.Parameters.AddWithValue("u", url);
                 await ic.ExecuteNonQueryAsync();
@@ -112,7 +124,7 @@ public class ProjectRepository
 
     public async Task DeleteAsync(int id)
     {
-        await using var cmd = _db.CreateCommand("delete from project where id=@id");
+        await using var cmd = _db.CreateCommand("delete from portfolio.project where id=@id");
         cmd.Parameters.AddWithValue("id", id);
         await cmd.ExecuteNonQueryAsync();
     }
@@ -126,15 +138,4 @@ public class ProjectRepository
         Year = r.GetInt32(4),
         VideoUrl = r.IsDBNull(5) ? null : r.GetString(5)
     };
-    public async Task<List<Project>> SearchAsync(string term)
-    {
-        var list = new List<Project>();
-        await using var cmd = _db.CreateCommand(
-            @"select id, course_id, title, description, year, video_url from project
-          where title ilike @t or description ilike @t order by year desc");
-        cmd.Parameters.AddWithValue("t", "%" + term + "%");
-        await using var r = await cmd.ExecuteReaderAsync();
-        while (await r.ReadAsync()) list.Add(Map(r));
-        return list;
-    }
 }

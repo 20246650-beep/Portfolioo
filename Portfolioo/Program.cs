@@ -12,7 +12,10 @@ builder.Services.AddScoped<ProjectImageRepository>();
 
 var app = builder.Build();
 
-app.UseExceptionHandler("/Home/Error");                       // any unexpected crash
+if (app.Environment.IsDevelopment())
+    app.UseDeveloperExceptionPage();
+else
+    app.UseExceptionHandler("/Home/Error");
 app.UseStatusCodePagesWithReExecute("/Home/NotFoundPage");    // 404 and other empty error codes
 
 app.UseStaticFiles();

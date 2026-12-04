@@ -1,5 +1,4 @@
 ﻿using Npgsql;
-using Portfolioo.Models;
 
 public class ProjectImageRepository
 {
@@ -9,7 +8,7 @@ public class ProjectImageRepository
     public async Task<List<ProjectImage>> GetByProjectAsync(int projectId)
     {
         var list = new List<ProjectImage>();
-        await using var cmd = _db.CreateCommand("select id, project_id, url from project_image where project_id=@p order by id");
+        await using var cmd = _db.CreateCommand("select id, project_id, url from portfolio.project_image where project_id=@p order by id");
         cmd.Parameters.AddWithValue("p", projectId);
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync())
@@ -19,7 +18,7 @@ public class ProjectImageRepository
 
     public async Task AddAsync(int projectId, string url)
     {
-        await using var cmd = _db.CreateCommand("insert into project_image(project_id,url) values(@p,@u)");
+        await using var cmd = _db.CreateCommand("insert into portfolio.project_image(project_id,url) values(@p,@u)");
         cmd.Parameters.AddWithValue("p", projectId);
         cmd.Parameters.AddWithValue("u", url);
         await cmd.ExecuteNonQueryAsync();
@@ -27,7 +26,7 @@ public class ProjectImageRepository
 
     public async Task DeleteAsync(int id)
     {
-        await using var cmd = _db.CreateCommand("delete from project_image where id=@id");
+        await using var cmd = _db.CreateCommand("delete from portfolio.project_image where id=@id");
         cmd.Parameters.AddWithValue("id", id);
         await cmd.ExecuteNonQueryAsync();
     }

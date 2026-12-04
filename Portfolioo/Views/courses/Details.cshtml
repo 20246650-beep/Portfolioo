@@ -5,17 +5,17 @@
 }
 
 <section class="page-hero">
-    <div class="crumbs"><a asp-action="Index">← All courses</a></div>
+    <div class="crumbs"><a asp-action="Index">◀ Back to map</a></div>
     <p class="eyebrow">@Model.Code</p>
     <h1>@Model.Title</h1>
     <p class="lead">@Model.Description</p>
 </section>
 
-<h2 class="section-title">Projects</h2>
+<h2 class="section-title">Missions</h2>
 
 @if (projects.Count == 0)
 {
-    <div class="empty">No projects in this course yet.</div>
+    <div class="empty">No missions in this territory yet</div>
 }
 else
 {
@@ -37,7 +37,7 @@ else
                     <span class="pill">@p.Year</span>
                     <h3>@p.Title</h3>
                     <p>@p.Description</p>
-                    <span class="card-link">Open project →</span>
+                    <span class="card-link">Start mission ▶</span>
                 </div>
             </a>
         }

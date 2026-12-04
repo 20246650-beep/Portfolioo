@@ -7,11 +7,23 @@
     <script type="importmap"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Portfolioo.styles.css" asp-append-version="true" />
 </head>
+<div class="hud">
+    <span class="hud-time" id="hudClock">12:00</span>
+    <span class="hud-stars">★★★★★★</span>
+</div>
+<script>
+    function tick() {
+        var d = new Date();
+        document.getElementById('hudClock').textContent =
+            String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    tick(); setInterval(tick, 30000);
+</script>
 <body>
     <header>
         @{
@@ -59,4 +71,168 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+<div class="city-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe29a" />
+                <stop offset="60%" stop-color="#ff9d3c" />
+                <stop offset="100%" stop-color="#ff5e3a" stop-opacity="0" />
+            </radialGradient>
+        </defs>
+
+        <!-- sun -->
+        <circle cx="980" cy="250" r="190" fill="url(#sun)" opacity=".55" />
+        <circle cx="980" cy="250" r="85" fill="#ffd27a" />
+
+        <!-- far buildings -->
+        <g fill="#2a1d3d">
+            <rect x="20" y="230" width="80" height="170" /><rect x="130" y="200" width="70" height="200" />
+            <rect x="330" y="215" width="80" height="185" /><rect x="520" y="190" width="70" height="210" />
+            <rect x="700" y="210" width="90" height="190" /><rect x="900" y="195" width="70" height="205" />
+            <rect x="1060" y="220" width="85" height="180" /><rect x="1220" y="200" width="75" height="200" />
+            <rect x="1350" y="225" width="70" height="175" />
+        </g>
+
+        <!-- near buildings -->
+        <g fill="#0b0b12">
+            <rect x="0" y="260" width="90" height="140" /><rect x="90" y="190" width="60" height="210" />
+            <rect x="150" y="280" width="80" height="120" /><rect x="230" y="140" width="50" height="260" />
+            <rect x="254" y="110" width="3" height="32" />
+            <rect x="280" y="230" width="90" height="170" /><rect x="370" y="290" width="70" height="110" />
+            <rect x="440" y="170" width="60" height="230" /><rect x="500" y="250" width="100" height="150" />
+            <rect x="600" y="110" width="55" height="290" /><rect x="618" y="80" width="3" height="32" />
+            <rect x="655" y="220" width="85" height="180" /><rect x="740" y="270" width="70" height="130" />
+            <rect x="810" y="160" width="60" height="240" /><rect x="870" y="240" width="95" height="160" />
+            <rect x="965" y="200" width="60" height="200" /><rect x="1025" y="280" width="80" height="120" />
+            <rect x="1105" y="150" width="55" height="250" /><rect x="1160" y="230" width="90" height="170" />
+            <rect x="1250" y="265" width="70" height="135" /><rect x="1320" y="185" width="60" height="215" />
+            <rect x="1380" y="250" width="60" height="150" />
+        </g>
+
+        <!-- lit windows -->
+        <g fill="#ffd27a" opacity=".75">
+            <rect x="238" y="170" width="6" height="8" /><rect x="258" y="200" width="6" height="8" />
+            <rect x="608" y="140" width="6" height="8" /><rect x="630" y="180" width="6" height="8" />
+            <rect x="608" y="230" width="6" height="8" /><rect x="448" y="210" width="6" height="8" />
+            <rect x="818" y="200" width="6" height="8" /><rect x="840" y="250" width="6" height="8" />
+            <rect x="1113" y="190" width="6" height="8" /><rect x="1135" y="240" width="6" height="8" />
+            <rect x="1328" y="225" width="6" height="8" /><rect x="100" y="230" width="6" height="8" />
+        </g>
+
+        <!-- palm trees -->
+        <g stroke="#05050a" fill="none" stroke-linecap="round">
+            <path d="M120 400 Q132 310 118 220" stroke-width="9" />
+            <path d="M118 220 Q80 185 35 215" stroke-width="5" />
+            <path d="M118 220 Q95 170 60 160" stroke-width="5" />
+            <path d="M118 220 Q135 165 175 160" stroke-width="5" />
+            <path d="M118 220 Q160 185 205 212" stroke-width="5" />
+            <path d="M118 220 Q118 175 118 150" stroke-width="5" />
+
+            <path d="M1310 400 Q1298 320 1312 235" stroke-width="9" />
+            <path d="M1312 235 Q1272 198 1228 228" stroke-width="5" />
+            <path d="M1312 235 Q1290 182 1255 176" stroke-width="5" />
+            <path d="M1312 235 Q1330 180 1372 176" stroke-width="5" />
+            <path d="M1312 235 Q1355 198 1398 226" stroke-width="5" />
+            <path d="M1312 235 Q1312 190 1312 165" stroke-width="5" />
+        </g>
+    </svg>
+</div>
+<!-- one reusable car shape -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="car" viewBox="0 0 120 50">
+        <path d="M4 36 V28 Q4 24 10 23 L26 20 L40 8 Q42 6 46 6 H80 Q84 6 86 8 L98 20 L110 23 Q116 24 116 29 V36 Z" fill="currentColor" stroke="#000" stroke-width="2" />
+        <path d="M44 10 H62 V20 H34 Z M66 10 H80 L90 20 H66 Z" fill="#bfe3ff" opacity=".85" />
+        <rect x="108" y="26" width="8" height="4" fill="#ffe08a" />
+        <circle cx="30" cy="38" r="9" fill="#111" />
+        <circle cx="90" cy="38" r="9" fill="#111" />
+        <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 30 38" to="360 30 38" dur=".35s" repeatCount="indefinite" />
+            <circle cx="30" cy="38" r="5" fill="#999" /><path d="M30 33 V43 M25 38 H35" stroke="#333" stroke-width="2" />
+        </g>
+        <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 90 38" to="360 90 38" dur=".35s" repeatCount="indefinite" />
+            <circle cx="90" cy="38" r="5" fill="#999" /><path d="M90 33 V43 M85 38 H95" stroke="#333" stroke-width="2" />
+        </g>
+    </symbol>
+</svg>
+
+<div class="scene" aria-hidden="true">
+
+    <!-- clouds -->
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+
+    <!-- plane pulling a banner -->
+    <div class="plane">
+        <div class="banner">WELCOME TO LOS SANTOS</div>
+        <div class="rope"></div>
+        <svg class="plane-svg" viewBox="0 0 90 36">
+            <path d="M4 18 Q4 12 14 12 H60 Q80 12 86 18 Q80 24 60 24 H14 Q4 24 4 18Z" fill="#f1f1f1" stroke="#000" stroke-width="1.5" />
+            <path d="M40 12 L30 2 H38 L52 12Z" fill="#d6301f" />
+            <path d="M40 24 L30 34 H38 L52 24Z" fill="#d6301f" />
+            <path d="M10 12 L6 4 H12 L16 12Z" fill="#d6301f" />
+            <rect class="prop" x="86" y="8" width="3" height="20" rx="1.5" fill="#222" />
+        </svg>
+    </div>
+
+    <!-- helicopter -->
+    <div class="heli">
+        <svg viewBox="0 0 120 50">
+            <ellipse cx="50" cy="28" rx="26" ry="14" fill="#10131c" />
+            <path d="M72 24 L116 20 L116 26 L72 33 Z" fill="#10131c" />
+            <path d="M96 16 L104 8 L108 10 L102 22 Z" fill="#10131c" />
+            <rect x="48" y="10" width="4" height="8" fill="#10131c" />
+            <g class="rotor"><rect x="6" y="8" width="90" height="3" rx="1.5" fill="#10131c" /></g>
+            <path d="M28 44 H72 M36 40 V44 M64 40 V44" stroke="#10131c" stroke-width="3" fill="none" />
+            <path d="M32 22 Q40 14 52 20 L52 32 L30 32 Z" fill="#6fc3ff" opacity=".7" />
+            <circle cx="112" cy="23" r="2.5" fill="#d6301f" class="blink" />
+        </svg>
+    </div>
+
+    <!-- birds -->
+    <svg class="bird b1" viewBox="0 0 26 12"><path d="M1 9 Q7 0 13 9 Q19 0 25 9" fill="none" stroke="#0b0b12" stroke-width="2" stroke-linecap="round" /></svg>
+    <svg class="bird b2" viewBox="0 0 26 12"><path d="M1 9 Q7 0 13 9 Q19 0 25 9" fill="none" stroke="#0b0b12" stroke-width="2" stroke-linecap="round" /></svg>
+    <svg class="bird b3" viewBox="0 0 26 12"><path d="M1 9 Q7 0 13 9 Q19 0 25 9" fill="none" stroke="#0b0b12" stroke-width="2" stroke-linecap="round" /></svg>
+
+    <!-- road and cars -->
+    <div class="road"></div>
+    <div class="car near c-red    d1"><svg viewBox="0 0 120 50"><use href="#car" /></svg></div>
+    <div class="car near c-green  d2"><svg viewBox="0 0 120 50"><use href="#car" /></svg></div>
+    <div class="car near c-orange d3"><svg viewBox="0 0 120 50"><use href="#car" /></svg></div>
+    <div class="car far  c-blue   d4"><svg viewBox="0 0 120 50"><use href="#car" /></svg></div>
+    <div class="car far  c-white  d5"><svg viewBox="0 0 120 50"><use href="#car" /></svg></div>
+</div>
+<!-- reusable shooter silhouette -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="gangster" viewBox="0 0 70 100">
+        <path d="M18 62 L16 98 H25 L29 70 L33 98 H42 L38 62 Z" fill="#12141c" />
+        <path d="M14 28 Q14 25 20 25 H34 Q40 25 40 31 V64 H14 Z" fill="currentColor" stroke="#000" stroke-width="1.5" />
+        <circle cx="27" cy="15" r="9" fill="#3b2a20" stroke="#000" stroke-width="1.5" />
+        <path d="M18 12 Q27 3 36 12 V15 H18 Z" fill="currentColor" stroke="#000" stroke-width="1" />
+        <path d="M32 34 L52 37" stroke="#3b2a20" stroke-width="6" stroke-linecap="round" />
+        <rect x="50" y="32" width="9" height="6" rx="1" fill="#111" />
+        <rect x="50" y="36" width="4" height="8" fill="#111" />
+    </symbol>
+</svg>
+
+<div class="gangs" aria-hidden="true">
+
+    <!-- purple crew (left) -->
+    <div class="shooter purple g1"><svg viewBox="0 0 70 100"><use href="#gangster" /><polygon class="flash" points="59,35 69,29 66,35 70,36 66,38 69,43 59,37" /></svg></div>
+    <div class="shooter purple g2"><svg viewBox="0 0 70 100"><use href="#gangster" /><polygon class="flash" points="59,35 69,29 66,35 70,36 66,38 69,43 59,37" /></svg></div>
+    <div class="shooter purple g3"><svg viewBox="0 0 70 100"><use href="#gangster" /><polygon class="flash" points="59,35 69,29 66,35 70,36 66,38 69,43 59,37" /></svg></div>
+
+    <!-- green crew (right) -->
+    <div class="shooter green g1"><svg viewBox="0 0 70 100"><use href="#gangster" /><polygon class="flash" points="59,35 69,29 66,35 70,36 66,38 69,43 59,37" /></svg></div>
+    <div class="shooter green g2"><svg viewBox="0 0 70 100"><use href="#gangster" /><polygon class="flash" points="59,35 69,29 66,35 70,36 66,38 69,43 59,37" /></svg></div>
+    <div class="shooter green g3"><svg viewBox="0 0 70 100"><use href="#gangster" /><polygon class="flash" points="59,35 69,29 66,35 70,36 66,38 69,43 59,37" /></svg></div>
+
+    <!-- tracers -->
+    <span class="tracer tr-right t1"></span><span class="tracer tr-right t2"></span>
+    <span class="tracer tr-right t3"></span><span class="tracer tr-right t4"></span>
+    <span class="tracer tr-left t1"></span><span class="tracer tr-left t2"></span>
+    <span class="tracer tr-left t3"></span><span class="tracer tr-left t4"></span>
+</div>
 </html>

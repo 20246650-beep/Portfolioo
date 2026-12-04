@@ -4,14 +4,14 @@
 }
 
 <section class="page-hero">
-    <p class="eyebrow">My Portfolio</p>
+    <p class="eyebrow">Player profile</p>
     <h1>Courses &amp; Projects</h1>
-    <p class="lead">The courses I have taken and the projects I built in them.</p>
+    <p class="lead">Choose a territory. Every course has missions waiting inside.</p>
 </section>
 
 @if (Model.Count == 0)
 {
-    <div class="empty">No courses yet.</div>
+    <div class="empty">No territories unlocked yet</div>
 }
 else
 {
@@ -22,7 +22,7 @@ else
                 <span class="badge-code">@c.Code</span>
                 <h3>@c.Title</h3>
                 <p>@c.Description</p>
-                <span class="card-link">View projects →</span>
+                <span class="card-link">Enter territory ▶</span>
             </a>
         }
     </div>
